@@ -1,0 +1,5 @@
+build/
+dist/
+*.idsig
+.DS_Store
+release-assets/
