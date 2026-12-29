@@ -1,0 +1,142 @@
+/* ============================================================
+   TeTher 安卓移植层 · android.css
+   只在 Android WebView 壳里加载，用于原生桥接控件的样子
+   ============================================================ */
+
+.ds-android-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid #bbf7d0;
+  border-radius: 999px;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 10.5px;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: .2px;
+  white-space: nowrap;
+}
+.ds-android-badge::before {
+  content: "";
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+@media (max-width: 420px) {
+  .ds-top { gap: 8px; padding: 0 12px; }
+  .ds-top-link { display: none; }
+}
+
+/* 连接页：局域网发现 */
+.android-lan { margin-top: 18px; }
+.android-lan-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line2);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  transition: background .15s, border-color .15s;
+}
+.android-lan-btn:active { background: var(--bubble); border-color: var(--ink); }
+.android-lan-btn:disabled { opacity: .6; }
+.android-lan-btn .sp {
+  width: 13px; height: 13px;
+  border: 2px solid var(--line2);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  display: none;
+  animation: and-spin .8s linear infinite;
+}
+.android-lan-btn.loading .sp { display: inline-block; }
+@keyframes and-spin { to { transform: rotate(360deg); } }
+
+.android-lan-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.android-lan-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sidebg);
+  text-align: left;
+  font-size: 13.5px;
+}
+.android-lan-item:active { border-color: var(--ink); }
+.android-lan-item .ip { font-family: ui-monospace, Consolas, monospace; }
+.android-lan-item .tag { color: #15803d; font-size: 11.5px; white-space: nowrap; }
+.android-lan-empty { font-size: 12.5px; color: var(--dim); line-height: 1.7; padding: 2px 2px 0; }
+.android-lan-empty code { font-size: 11.5px; background: var(--codebg); padding: 1px 5px; border-radius: 4px; }
+
+/* 输入框：语音按钮 */
+.ds-box-bar .ds-round:not(.ds-round-mic) { margin-left: 0; }
+.ds-round-mic {
+  margin-left: auto;
+  background: var(--bubble);
+  color: var(--ink);
+}
+.ds-round-mic:active { background: #e4e4e7; }
+.ds-round-mic.rec {
+  background: #fee2e2;
+  color: #dc2626;
+  animation: and-pulse 1.1s ease-in-out infinite;
+}
+@keyframes and-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, .28); }
+  50% { box-shadow: 0 0 0 7px rgba(220, 38, 38, 0); }
+}
+@media (max-width: 420px) {
+  .ds-box-note { display: none; }
+}
+
+/* 账号弹窗：.tether 备份 */
+.android-tools {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+}
+.android-tools-title { font-size: 12.5px; color: var(--dim); margin-bottom: 8px; }
+.android-tools-row { display: flex; gap: 10px; }
+.android-tools-btn {
+  flex: 1;
+  padding: 9px 10px;
+  border: 1px solid var(--line2);
+  border-radius: 9px;
+  background: #fff;
+  font-size: 13px;
+  color: var(--ink);
+}
+.android-tools-btn:active { background: var(--bubble); border-color: var(--ink); }
+
+/* 轻提示 */
+.android-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 86px;
+  transform: translate(-50%, 8px);
+  max-width: 82vw;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, .92);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s, transform .2s;
+  z-index: 9999;
+}
+.android-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.android-lan-item-muted { opacity: .78; }
+.android-lan-item-muted .tag { color: var(--dim); }

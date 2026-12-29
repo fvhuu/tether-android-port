@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>TeTher · 安卓移植版</title>
+<meta name="description" content="TeTher 安卓移植版：连接你电脑上的 opencode / Codex CLI。">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/android.css">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="stylesheet" href="assets/harmony.css">
+</head>
+<body class="ds">
+<svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="i-mark" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="6.5" fill="var(--mark-bg,#111)"/><path d="M9 7.5l5 4.5-5 4.5" fill="none" stroke="var(--mark-fg,#fff)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol><symbol id="i-plus-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></symbol><symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol></svg>
+
+<div class="ds-app">
+  <!-- 左侧栏 -->
+  <aside class="ds-side" id="side">
+    <div class="ds-side-head">
+      <a class="ds-logo" href="index.html" title="返回官网"><svg class="ic ic-bare" width="20" height="20" aria-hidden="true"><use href="#i-mark"/></svg><span>TeTher</span></a>
+      <button class="ds-iconbtn ds-side-close" id="sideClose" aria-label="收起"><svg class="ic" width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <button class="ds-new" id="newSessBtn"><svg class="ic" width="17" height="17" aria-hidden="true"><use href="#i-plus-c"/></svg><span>开启新对话</span></button>
+    <nav class="ds-history" id="histGroups" aria-label="历史会话"></nav>
+    <div class="ds-side-foot">
+      <div class="ds-conn-row"><i class="wa-dot off" id="cdot"></i><span id="connText">未连接</span></div>
+      <button class="ds-conn-change" id="connChange">更改地址</button>
+      <button class="ds-account-btn" id="accountBtn">
+        <span class="ds-account-av" id="accountAv">?</span>
+        <span class="ds-account-txt" id="accountTxt">登录 / 注册</span>
+      </button>
+    </div>
+  </aside>
+  <div class="ds-mask" id="sideMask" hidden></div>
+
+  <!-- 主区 -->
+  <main class="ds-main">
+    <header class="ds-top">
+      <button class="ds-iconbtn ds-burger" id="burger" aria-label="打开侧栏"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-panel"/></svg></button>
+      <span class="ds-top-status" id="topStatus"></span>
+      <span class="ds-demo-badge" id="demoBadge" hidden>演示模式</span>
+      <span class="ds-spacer"></span>
+      <a class="ds-top-link" href="index.html">官网</a>
+    </header>
+
+    <!-- 首次连接 -->
+    <section class="ds-connect" id="connectPanel">
+      <div class="ds-connect-in">
+        <h1>连接你的电脑</h1>
+        <p class="ds-sub">输入电脑上 opencode / TeTher 电脑端的服务地址，连接后即可对话。</p>
+        <div class="ds-form">
+          <input id="addrIn" type="text" spellcheck="false" autocomplete="off"
+                 placeholder="例如 192.168.1.5:4096，或 6 位隧道码">
+          <button id="connBtn">连接</button>
+        </div>
+        <div class="ds-hint" id="connHint"></div>
+
+        <div class="ds-demo">
+          <button class="ds-demo-btn" id="demoBtn">手边没有电脑？用演示模式先看看</button>
+          <p class="ds-demo-note">演示模式在浏览器里模拟一台电脑，不发任何网络请求。</p>
+        </div>
+
+        <div class="ds-saved" id="savedConns" hidden></div>
+
+        <div class="ds-ways">
+          <p><b>本机</b> — 浏览器和 opencode 在同一台电脑：<code>http://127.0.0.1:4096</code></p>
+          <p><b>局域网</b> — 同一 Wi-Fi：<code>http://电脑IP:4096</code>（需 opencode 以 <code>--hostname 0.0.0.0 --cors 本页地址</code> 启动）</p>
+          <p><b>公网隧道</b> — 任何网络都通：在 App「内网穿透」生成地址后，填 <b>6 位隧道码</b> 即可</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 已连接空状态 -->
+    <section class="ds-welcome" id="welcome" hidden>
+      <div class="ds-welcome-in">
+        <div class="ds-wl-mark"><svg class="ic ic-bare" width="46" height="46" aria-hidden="true"><use href="#i-mark"/></svg></div>
+        <h2>欢迎回来，随时开始吧</h2>
+        <div id="welcomeSlot"></div>
+      </div>
+    </section>
+
+    <!-- 对话中 -->
+    <section class="ds-thread" id="thread" hidden>
+      <div class="ds-log" id="chatLog"></div>
+      <div id="threadSlot" class="ds-thread-slot"></div>
+    </section>
+
+    <!-- 底部输入（对话中） -->
+    <footer class="ds-dock" id="dock" hidden></footer>
+  </main>
+</div>
+
+<!-- 输入框组件（首次渲染在欢迎页，发出第一条消息后移动到底部） -->
+<template id="composerTpl">
+ <div class="ds-composer">
+  <div class="ds-tpl-row" id="tplRow" hidden></div>
+  <div class="ds-box">
+    <textarea id="promptIn" rows="1" placeholder="给 TeTher 发送消息"></textarea>
+    <div class="ds-box-bar">
+      <span class="ds-box-note">Enter 发送 · Shift+Enter 换行</span>
+      <button id="abortBtn" class="ds-round ds-round-stop" title="停止" hidden><svg class="ic ic-fill" width="13" height="13" aria-hidden="true"><use href="#i-stop"/></svg></button>
+      <button id="sendBtn" class="ds-round ds-round-send" title="发送"><svg class="ic" width="17" height="17" aria-hidden="true"><use href="#i-send"/></svg></button>
+    </div>
+  </div>
+ </div>
+</template>
+
+<!-- 登录弹窗 -->
+<div class="ds-modal" id="loginModal" hidden>
+  <div class="ds-modal-mask" data-close="login"></div>
+  <div class="ds-modal-box" role="dialog" aria-label="登录">
+    <button class="ds-modal-x" data-close="login" aria-label="关闭"><svg class="ic" width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <h3 class="ds-modal-title">登录 TeTher</h3>
+    <p class="ds-modal-sub">登录后即可使用云同步，与手机端共用同一份数据。</p>
+
+    <button class="ds-hw-btn" id="hwLoginBtn">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="ds-hw-ic"><path d="M12 2.6l7.6 4.4v8.8L12 20.2 4.4 15.8V7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 9.6l5.6 3.2-5.6 3.2z" fill="currentColor"/></svg>
+      <span id="hwLoginTxt">华为账号登录</span>
+    </button>
+    <p class="ds-hw-note" id="hwNote">手机号或邮箱注册的华为账号都可以，无需输入任何账号 ID。</p>
+
+    <div class="ds-hw-panel" id="hwPanel" hidden>
+      <p class="ds-hw-wait"><span class="ds-hw-spin" aria-hidden="true"></span><span id="hwWaitTxt">等待华为授权…</span></p>
+      <button class="ds-hw-open" id="hwOpen" type="button">重新打开华为登录页</button>
+      <p class="ds-hw-tip" id="hwTip">在华为页面登录并点「授权并登录」，这里会自动完成。</p>
+      <p class="ds-hw-tip ds-hw-dim" id="hwFallback" hidden>没弹出？点上面的按钮，或允许本站的弹窗。</p>
+    </div>
+
+    <div class="ds-or"><span>或</span></div>
+
+    <label class="ds-field-label" for="loginEmail">邮箱</label>
+    <input class="ds-field" id="loginEmail" type="email" autocomplete="username" placeholder="例如 laowang@qq.com">
+    <label class="ds-field-label" for="loginPass">密码</label>
+    <input class="ds-field" id="loginPass" type="password" autocomplete="current-password" placeholder="至少 6 位">
+    <label class="ds-field-label">人机验证</label>
+    <div class="cap-row">
+      <span class="cap-img" id="capImg" title="点击刷新">…</span>
+      <input class="ds-field cap-in" id="capIn" maxlength="4" placeholder="输入图中字符" autocomplete="off">
+    </div>
+    <div id="mailRow" hidden>
+      <label class="ds-field-label" for="mailCodeIn">邮箱验证码</label>
+      <div class="cap-row">
+        <input class="ds-field cap-in" id="mailCodeIn" maxlength="6" placeholder="6 位数字" autocomplete="off">
+        <button class="cap-send" id="sendCodeBtn" type="button">发送验证码</button>
+      </div>
+    </div>
+    <div class="ds-modal-hint" id="loginHint"></div>
+    <div class="ds-btn-row">
+      <button class="ds-mode-btn on" id="loginBtn" type="button">登 录</button>
+      <button class="ds-mode-btn" id="registerBtn" type="button">注 册</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- 账号与云同步弹窗 -->
+<div class="ds-modal" id="accountModal" hidden>
+  <div class="ds-modal-mask" data-close="account"></div>
+  <div class="ds-modal-box" role="dialog" aria-label="账号与云同步">
+    <button class="ds-modal-x" data-close="account" aria-label="关闭"><svg class="ic" width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <h3 class="ds-modal-title">账号与云同步</h3>
+    <div class="ds-acc-line"><span class="ds-acc-k">邮箱</span><span class="ds-acc-v" id="accEmail">—</span></div>
+    <div class="ds-acc-line"><span class="ds-acc-k">关联 App</span><span class="ds-acc-v" id="accBound">—</span></div>
+    <div class="ds-acc-line"><span class="ds-acc-k">云端已有</span><span class="ds-acc-v" id="accCloud">—</span></div>
+    <div class="ds-acc-line"><span class="ds-acc-k">接口</span><span class="ds-acc-v" id="accBackend" style="font-size:11.5px;color:#999">—</span></div>
+    <p class="ds-modal-sub" style="margin-top:18px">同步内容与 App 一致：<b>连接配置</b> 与 <b>快捷指令</b>。对话记录仅保存在本机，按《隐私政策》不上传云端。</p>
+    <div class="ds-acc-actions">
+      <button class="ds-modal-primary" id="syncPushBtn">同步到云端</button>
+      <button class="ds-modal-ghost" id="syncPullBtn">从云端取回</button>
+    </div>
+    <div class="ds-modal-hint" id="syncHint"></div>
+    <button class="ds-modal-danger" id="logoutBtn">退出登录</button>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+<script src="assets/android.js"></script>
+<script src="assets/lab.js"></script>
+<script src="assets/harmony.js"></script>
+</body>
+</html>
