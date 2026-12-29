@@ -35,10 +35,10 @@ jobs:
           set -euo pipefail
           mkdir -p release-assets
           curl -fsSL -A 'Mozilla/5.0' -o release-assets/tether-android-1.6.4-android.4.apk 'https://aka.doubaocdn.com/s/5zUJDgsyjU'
-          curl -fsSL -A 'Mozilla/5.0' -o 'release-assets/TeTher_软件分析与Android移植报告.pdf' 'https://aka.doubaocdn.com/s/GBcWQZTE8H'
+          curl -fsSL -A 'Mozilla/5.0' -o 'release-assets/TeTher-Android-Port-Report-v4.pdf' 'https://aka.doubaocdn.com/s/GBcWQZTE8H'
           cp /tmp/tether-src.zip release-assets/tether-android-port-src.zip
           echo '04d60b0a5528bce9431a58f3b4aebb29f2db0c54002e87dce9e61daaddc15f37  release-assets/tether-android-1.6.4-android.4.apk' | sha256sum -c -
-          echo '323c6f6c76ce7f73d4c5d2f9ca6055b553a35669b4640b76059ac006c73a1ab6  release-assets/TeTher_软件分析与Android移植报告.pdf' | sha256sum -c -
+          echo '323c6f6c76ce7f73d4c5d2f9ca6055b553a35669b4640b76059ac006c73a1ab6  release-assets/TeTher-Android-Port-Report-v4.pdf' | sha256sum -c -
           echo 'de57da155ad702ffba7f4b273800923df3b778901cff4b622d2b1fca04fca0df  release-assets/tether-android-port-src.zip' | sha256sum -c -
 
       - name: Publish GitHub Release
@@ -48,6 +48,8 @@ jobs:
           set -euo pipefail
           TAG='v1.6.4-android.4'
           if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release delete-asset "$TAG" 'TeTher_.Android.pdf' -y >/dev/null 2>&1 || true
+            gh release delete-asset "$TAG" 'TeTher_软件分析与Android移植报告.pdf' -y >/dev/null 2>&1 || true
             gh release upload "$TAG" release-assets/* --clobber
           else
             gh release create "$TAG" release-assets/* --title 'TeTher 安卓移植版 v1.6.4-android.4' --notes-file RELEASE_NOTES.md

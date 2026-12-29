@@ -6,7 +6,7 @@
 
 - `tether-android-1.6.4-android.4.apk` — 可安装 APK（146 KB，测试签名，包名 `top.tetherai.android`，versionCode 1624，targetSdk 34，最低 Android 7.0）
 - `tether-android-port-src.zip` — 完整源码包（含官方网页端静态资源、移植层、构建与回归脚本、截图、报告与测试签名证书）
-- `TeTher_软件分析与Android移植报告.pdf` — 24 页分析报告（v4）
+- `TeTher-Android-Port-Report-v4.pdf` — 24 页分析报告（v4）
 
 ## v4 更新
 
